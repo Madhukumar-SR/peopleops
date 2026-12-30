@@ -21,3 +21,6 @@ Open http://localhost:8080. All server-side employee operations require EMPLOYEE
 
 ## Deploy
 Dockerfile at repo root; /health. See VALIDATION.md.
+
+## Deployment recovery — 30 December 2026
+Render's previous build failed while retrieving Spring Boot 3.4.5 from Maven Central (HTTP 429). The Docker build now makes at most three Maven invocations with bounded backoff (20 and 60 seconds between retries), without changing Java, dependencies, API authentication or database support. This mitigates transient rate limiting; it does not guarantee that Maven Central will accept the next request. The public endpoint and full functionality still require independent verification. The existing Railway URL remains an alternative, not a verified working deployment.
